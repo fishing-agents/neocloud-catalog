@@ -5,8 +5,8 @@ Face, Epoch AI and Azure prices with provenance per value, cross-checks against
 KAITO, generates fits and guidance, and publishes signed releases. An operator
 layers local changes over our release and re-publishes it under their own key.
 
-Consumers (neocloud-api, GPUStack, AI Runway) read the export, never this
-database. neocloud-api also calls it as the model-source broker: search and
+Consumers (sovereign-api, GPUStack, AI Runway) read the export, never this
+database. sovereign-api also calls it as the model-source broker: search and
 inspect source repositories, import one, tenant-private models and release
 webhooks ([contract](docs/contracts/broker.md)). Nested module `github.com/fishman/neocloud-catalog/service`;
 it reuses the core's `Generate`, `Render`, `Merge` and `Validate`. Until the
@@ -202,5 +202,5 @@ registryAuth:
 
 Air-gapped: `upstreamTrust.publicKey`/`overlayPublicKey` (PEM),
 `upstreamTrust.trustedRoot`, `config.upstream.plain_http`. The operator's
-neocloud-api sets `catalog.ref`, `catalog.public_key` and
+sovereign-api sets `catalog.ref`, `catalog.public_key` and
 `catalog.overlay_public_key` to the operator's release and `cosign.pub`.

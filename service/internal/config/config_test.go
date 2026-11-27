@@ -22,7 +22,7 @@ func TestLoadLayersOverlayThenEnv(t *testing.T) {
 	write("20-db.toml", "[database]\nmax_conns = 7\n")
 	t.Setenv("NEOCLOUD_CATALOG_DATABASE_MAX_CONNS", "9")
 	t.Setenv("NEOCLOUD_CATALOG_AZURE_PRICES_REGIONS", "westus3")
-	t.Setenv("NEOCLOUD_TELEMETRY_METRICS_ADDR", "127.0.0.1:1") // neocloud-api's prefix, not ours
+	t.Setenv("NEOCLOUD_TELEMETRY_METRICS_ADDR", "127.0.0.1:1") // sovereign-api's prefix, not ours
 
 	cfg, err := Load(dir)
 	if err != nil {

@@ -395,7 +395,7 @@ func extensions(snap catalog.CatalogSnapshot) int {
 }
 
 // An operator's re-exported release and re-pinned overlay verify and sync in
-// neocloud-api.
+// sovereign-api.
 func TestOperatorReexportSyncsInAPI(t *testing.T) {
 	ours, ourDB := ourDeployment(t, "reexport_ours")
 	m := effective(t, ours).Models[0]

@@ -3,7 +3,7 @@
 
 package upstream_test
 
-// neocloud-api's catalogsrc test cases, run against Source.
+// sovereign-api's catalogsrc test cases, run against Source.
 
 import (
 	"bytes"

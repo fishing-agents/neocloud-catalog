@@ -66,7 +66,7 @@ type Release struct {
 	layer   v1.Descriptor
 }
 
-// Source verifies what neocloud-api's catalogsrc verifies: a signature on the
+// Source verifies what sovereign-api's catalogsrc verifies: a signature on the
 // manifest digest before trusting the manifest.
 type Source struct {
 	ref      name.Reference

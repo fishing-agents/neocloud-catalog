@@ -2,11 +2,11 @@
 
 Status: version 1, 2026-10-15. Normative. The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as in RFC 2119.
 
-The catalog service is the model-source broker: it owns every connection to model sources (Hugging Face; ModelScope later) and their credentials, imports repositories into the catalog, and publishes signed releases. neocloud-api is its client: it owns tenants, policy and what tenants may deploy, and is the only caller frontends reach. This contract is what neocloud-api relies on, so that another catalog implementation can stand in. `api/openapi.yaml` is the schema of every body named here; this document adds the semantics.
+The catalog service is the model-source broker: it owns every connection to model sources (Hugging Face; ModelScope later) and their credentials, imports repositories into the catalog, and publishes signed releases. sovereign-api is its client: it owns tenants, policy and what tenants may deploy, and is the only caller frontends reach. This contract is what sovereign-api relies on, so that another catalog implementation can stand in. `api/openapi.yaml` is the schema of every body named here; this document adds the semantics.
 
 ## 1. Connection and authentication
 
-- The client calls the broker over HTTPS at its base URL (neocloud-api's `catalog.broker_url`) with `Authorization: Bearer <key>`, an operator API key (`neocatalog_<prefix>_<secret>`). Every `/v1` operation needs it.
+- The client calls the broker over HTTPS at its base URL (sovereign-api's `catalog.broker_url`) with `Authorization: Bearer <key>`, an operator API key (`neocatalog_<prefix>_<secret>`). Every `/v1` operation needs it.
 - GET MAY be served to any authenticated principal; every other method MUST need an operator key (or an OIDC token with the `admin` role).
 - No or an invalid token is `401 unauthorized`; a read-only principal writing is `403 forbidden`; an authentication backend failure is `503 auth_unavailable` with `Retry-After`.
 - Errors are `{"code": "...", "message": "..."}` with a stable `code`: `invalid_request` (400), `unauthorized` (401), `forbidden` (403), `not_found` (404), `conflict` (409), `unsupported_source` (422), `rate_limited` (429, with `Retry-After` seconds), `upstream_unavailable` (502), `auth_unavailable` (503), `internal_error` (500). The message is for humans.

@@ -400,7 +400,7 @@ type GeneratorRun struct {
 	Error           string                         `gorm:"not null"`
 }
 
-// APIKey is an operator API key stored as its SHA-256, as neocloud-api does; Prefix is the label in
+// APIKey is an operator API key stored as its SHA-256, as sovereign-api does; Prefix is the label in
 // neocatalog_<prefix>_<secret>.
 type APIKey struct {
 	Base
