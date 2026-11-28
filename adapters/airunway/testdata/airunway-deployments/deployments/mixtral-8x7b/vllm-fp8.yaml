@@ -4,7 +4,7 @@
   "metadata": {
     "name": "mixtral-8x7b-vllm-fp8",
     "annotations": {
-      "neocloud.io/required-provider": "vllm"
+      "sovereign.io/required-provider": "vllm"
     }
   },
   "spec": {

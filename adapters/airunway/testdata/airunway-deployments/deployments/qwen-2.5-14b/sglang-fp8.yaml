@@ -4,7 +4,7 @@
   "metadata": {
     "name": "qwen-2-5-14b-sglang-fp8",
     "annotations": {
-      "neocloud.io/required-provider": "dynamo"
+      "sovereign.io/required-provider": "dynamo"
     }
   },
   "spec": {

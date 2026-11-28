@@ -16,7 +16,7 @@ import (
 )
 
 // RequiredProviderAnnotation names the AI Runway provider spec.provider.name pins.
-const RequiredProviderAnnotation = "neocloud.io/required-provider"
+const RequiredProviderAnnotation = "sovereign.io/required-provider"
 
 // HFTokenSecret is where AI Runway stores the HF token (key HF_TOKEN); gated models reference it.
 const HFTokenSecret = "hf-token-secret"

@@ -4,7 +4,7 @@
   "metadata": {
     "name": "mixtral-8x7b-sglang-bf16",
     "annotations": {
-      "neocloud.io/required-provider": "dynamo"
+      "sovereign.io/required-provider": "dynamo"
     }
   },
   "spec": {
